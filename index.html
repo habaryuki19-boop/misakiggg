@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misaki – Japanese Learning App</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">美咲 <span>Misaki</span></div>
+  <ul class="nav-links">
+    <li><a href="#" data-page="dashboard">Home</a></li>
+    <li><a href="#" data-page="hiragana">Hiragana</a></li>
+    <li><a href="#" data-page="katakana">Katakana</a></li>
+    <li><a href="#" data-page="vocab">Vocabulary</a></li>
+    <li><a href="#" data-page="kanji">Kanji</a></li>
+    <li><a href="#" data-page="phrases">Phrases</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ═══════════════════════════════════════════════
+       DASHBOARD
+  ═══════════════════════════════════════════════ -->
+  <section id="page-dashboard" class="page">
+    <div class="hero">
+      <h1>ようこそ！ Welcome!</h1>
+      <p>Your personal Japanese learning companion. Pick a module below to get started.</p>
+      <div style="margin-top:18px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:.9rem;opacity:.9">
+          <span>Overall Kana Progress</span>
+          <span id="overall-pct">0%</span>
+        </div>
+        <div class="progress-bar-wrap" style="height:10px;background:rgba(255,255,255,.25)">
+          <div id="overall-progress" class="progress-bar" style="width:0%;background:white"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon">あ</div>
+        <div class="stat-info">
+          <div class="label">Hiragana</div>
+          <div class="value" id="stat-hiragana">0/0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">ア</div>
+        <div class="stat-info">
+          <div class="label">Katakana</div>
+          <div class="value" id="stat-katakana">0/0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">語</div>
+        <div class="stat-info">
+          <div class="label">Vocabulary</div>
+          <div class="value" id="stat-vocab">0/0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">漢</div>
+        <div class="stat-info">
+          <div class="label">Kanji (N5)</div>
+          <div class="value" id="stat-kanji">0/0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-grid">
+      <div class="module-card red" data-page="hiragana">
+        <div class="icon">あ</div>
+        <h3>Hiragana</h3>
+        <p>Learn the 46+ basic hiragana characters with flashcards and quizzes.</p>
+      </div>
+      <div class="module-card blue" data-page="katakana">
+        <div class="icon">ア</div>
+        <h3>Katakana</h3>
+        <p>Master katakana — used for foreign words and emphasis.</p>
+      </div>
+      <div class="module-card green" data-page="vocab">
+        <div class="icon">語</div>
+        <h3>Vocabulary</h3>
+        <p>Essential words organized by category: greetings, numbers, colors & more.</p>
+      </div>
+      <div class="module-card orange" data-page="kanji">
+        <div class="icon">漢</div>
+        <h3>Kanji (N5)</h3>
+        <p>35 essential JLPT N5 kanji with readings and meanings.</p>
+      </div>
+      <div class="module-card purple" data-page="phrases">
+        <div class="icon">会</div>
+        <h3>Phrases</h3>
+        <p>Useful everyday Japanese phrases for real conversations.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       HIRAGANA
+  ═══════════════════════════════════════════════ -->
+  <section id="page-hiragana" class="page">
+    <h2>Hiragana — ひらがな</h2>
+    <p class="subtitle">Click a tile to mark it as learned. Use flashcards or quiz mode to practice.</p>
+
+    <!-- Grid Section -->
+    <div id="hiragana-grid-section">
+      <div class="section-controls">
+        <button class="btn btn-primary"   onclick="startFlashcards('hiragana')">Flashcards</button>
+        <button class="btn btn-success"   onclick="startQuiz('hiragana')">Quiz</button>
+        <button class="btn btn-secondary" onclick="markAllLearned('hiragana')">Mark All Learned</button>
+        <button class="btn btn-secondary" onclick="resetLearned('hiragana')">Reset</button>
+        <span id="hiragana-stats" class="badge"></span>
+      </div>
+      <div id="hiragana-grid" class="kana-grid"></div>
+    </div>
+
+    <!-- Flashcard Section -->
+    <div id="hiragana-flashcard-section" style="display:none">
+      <div class="section-controls" style="margin-bottom:20px">
+        <button class="btn btn-secondary" onclick="stopFlashcards('hiragana')">Back to Grid</button>
+        <button class="btn btn-success"   onclick="startQuiz('hiragana')">Switch to Quiz</button>
+      </div>
+      <div class="flashcard-wrap" onclick="flipFlashcard('hiragana')">
+        <div class="flashcard" id="hiragana-fc">
+          <div class="flashcard-front" id="hiragana-card">
+            <span class="main-text"></span>
+            <span class="hint">Click to reveal</span>
+          </div>
+          <div class="flashcard-back" id="hiragana-card-back">
+            <div class="main-text"></div>
+            <div class="secondary"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-progress" id="hiragana-fc-progress"></div>
+      <div class="flashcard-controls">
+        <button class="btn btn-secondary" onclick="prevFlashcard('hiragana')">Previous</button>
+        <button class="btn btn-primary"   onclick="nextFlashcard('hiragana')">Next</button>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="hiragana-quiz-section" style="display:none">
+      <div class="section-controls" style="margin-bottom:20px">
+        <button class="btn btn-secondary" onclick="stopQuiz('hiragana')">Exit Quiz</button>
+      </div>
+      <div class="quiz-wrap">
+        <div class="quiz-score" id="hiragana-quiz-score"></div>
+        <div class="quiz-question-card" id="hiragana-quiz-question">
+          <span class="question-char"></span>
+          <span class="question-label"></span>
+        </div>
+        <div class="quiz-options" id="hiragana-quiz-options"></div>
+        <div id="hiragana-quiz-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       KATAKANA
+  ═══════════════════════════════════════════════ -->
+  <section id="page-katakana" class="page">
+    <h2>Katakana — カタカナ</h2>
+    <p class="subtitle">Click a tile to mark it as learned. Use flashcards or quiz mode to practice.</p>
+
+    <!-- Grid Section -->
+    <div id="katakana-grid-section">
+      <div class="section-controls">
+        <button class="btn btn-primary"   onclick="startFlashcards('katakana')">Flashcards</button>
+        <button class="btn btn-success"   onclick="startQuiz('katakana')">Quiz</button>
+        <button class="btn btn-secondary" onclick="markAllLearned('katakana')">Mark All Learned</button>
+        <button class="btn btn-secondary" onclick="resetLearned('katakana')">Reset</button>
+        <span id="katakana-stats" class="badge"></span>
+      </div>
+      <div id="katakana-grid" class="kana-grid"></div>
+    </div>
+
+    <!-- Flashcard Section -->
+    <div id="katakana-flashcard-section" style="display:none">
+      <div class="section-controls" style="margin-bottom:20px">
+        <button class="btn btn-secondary" onclick="stopFlashcards('katakana')">Back to Grid</button>
+        <button class="btn btn-success"   onclick="startQuiz('katakana')">Switch to Quiz</button>
+      </div>
+      <div class="flashcard-wrap" onclick="flipFlashcard('katakana')">
+        <div class="flashcard" id="katakana-fc">
+          <div class="flashcard-front" id="katakana-card">
+            <span class="main-text"></span>
+            <span class="hint">Click to reveal</span>
+          </div>
+          <div class="flashcard-back" id="katakana-card-back">
+            <div class="main-text"></div>
+            <div class="secondary"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-progress" id="katakana-fc-progress"></div>
+      <div class="flashcard-controls">
+        <button class="btn btn-secondary" onclick="prevFlashcard('katakana')">Previous</button>
+        <button class="btn btn-primary"   onclick="nextFlashcard('katakana')">Next</button>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="katakana-quiz-section" style="display:none">
+      <div class="section-controls" style="margin-bottom:20px">
+        <button class="btn btn-secondary" onclick="stopQuiz('katakana')">Exit Quiz</button>
+      </div>
+      <div class="quiz-wrap">
+        <div class="quiz-score" id="katakana-quiz-score"></div>
+        <div class="quiz-question-card" id="katakana-quiz-question">
+          <span class="question-char"></span>
+          <span class="question-label"></span>
+        </div>
+        <div class="quiz-options" id="katakana-quiz-options"></div>
+        <div id="katakana-quiz-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       VOCABULARY
+  ═══════════════════════════════════════════════ -->
+  <section id="page-vocab" class="page">
+    <h2>Vocabulary — 語彙</h2>
+    <p class="subtitle">Essential JLPT N5 vocabulary, organized by category.</p>
+
+    <div class="category-tabs">
+      <button class="tab-btn active" data-cat="all">All</button>
+      <button class="tab-btn" data-cat="greetings">Greetings</button>
+      <button class="tab-btn" data-cat="numbers">Numbers</button>
+      <button class="tab-btn" data-cat="colors">Colors</button>
+      <button class="tab-btn" data-cat="daily">Daily Life</button>
+      <button class="tab-btn" data-cat="verbs">Verbs</button>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:12px 18px;background:var(--gray-1);font-size:.8rem;font-weight:700;color:var(--gray-4);text-transform:uppercase;letter-spacing:.5px">
+        <span>Japanese</span>
+        <span>Romaji</span>
+        <span>English</span>
+      </div>
+      <div id="vocab-list" class="vocab-list" style="padding:12px;gap:6px"></div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       KANJI
+  ═══════════════════════════════════════════════ -->
+  <section id="page-kanji" class="page">
+    <h2>Kanji — 漢字 (JLPT N5)</h2>
+    <p class="subtitle">35 essential kanji. Click a card to mark it as learned.</p>
+    <div id="kanji-grid" class="kanji-grid"></div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════
+       PHRASES
+  ═══════════════════════════════════════════════ -->
+  <section id="page-phrases" class="page">
+    <h2>Useful Phrases — 会話</h2>
+    <p class="subtitle">Common Japanese phrases for everyday situations.</p>
+    <div id="phrases-list" class="phrase-list"></div>
+  </section>
+
+</main>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
